@@ -26,7 +26,7 @@ timeLabel: "9 déc. 2026"
     - PC4 SYNCHRONIC: _Méthodes d'assimilation de données adaptées pour un système chaotique avec un biais de modèle non gaussien_ (Tristan L’Horset)
     - PC5 GENUINE: _Reconstructing & Navigating the Topology of Digital Twin Rationales_ (Romain Pinquié)
 - 15:00-15:30 : Pause
-- 15:30-17:00 : Session de travail « De la méthodologie à la plateforme » (animée par Antoine et Jean-Michel)
+- 15:30-17:00 : Session de travail « De la méthodologie à la plateforme » (animée par Antoine Beugnard et Jean-Michel Bruel)
 - 17:00-17:45 : Table ronde « Cycle de vie du jumeau numérique : expériences et retours d'expérience » (modérateur: Olivier Scart, 3DS)
     - Herve Labarge (3dverse)
     - Thierry Coupaye (Orange)
