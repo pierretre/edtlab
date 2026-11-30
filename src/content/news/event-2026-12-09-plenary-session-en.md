@@ -15,7 +15,7 @@ timeLabel: "December 9, 2026"
 ## Program
 
 - 09:00-09:30: Welcome coffee
-- 09:30-10:00: Introduction (ANR & EDT Scientific Directors)
+- 09:30-10:00: Introduction (EDT Scientific Directors)
 - 10:00-11:30: Review of the Focused Projects (PC leaders)
 - 11:30-12:00: Review of the Cross-cutting actions (EDT Scientific Directors)
 - 12:00-13:30: Lunch
@@ -32,5 +32,5 @@ timeLabel: "December 9, 2026"
     - Thierry Coupaye (Orange)
     - Pierre-Marie Brunet (CNES)
     - Pierre-Jean Riviere (Airbus)
-- 17:45-18:00: Concluding Remarks (EDT Scientific Directors)
+- 17:45-18:15: Concluding Remarks (ANR & EDT Scientific Directors)
 - 19:30-22:00: Community Dinner
