@@ -15,7 +15,7 @@ timeLabel: "9 déc. 2026"
 ## Programme
 
 - 09:00-09:30 : Café d'accueil
-- 09:30-10:00 : Introduction (ANR & directeurs scientifiques EDT)
+- 09:30-10:00 : Introduction (directeurs scientifiques EDT)
 - 10:00-11:30 : Bilan des projets ciblés (responsables des PC)
 - 11:30-12:00 : Bilan des actions transverses (directeurs scientifiques EDT)
 - 12:00-13:30 : Déjeuner
@@ -32,5 +32,5 @@ timeLabel: "9 déc. 2026"
     - Thierry Coupaye (Orange)
     - Pierre-Marie Brunet (CNES)
     - Pierre-Jean Riviere (Airbus)
-- 17:45-18:00 : Conclusion (directeurs scientifiques EDT)
+- 17:45-18:15 : Conclusion (ANR & directeurs scientifiques EDT)
 - 19:30-22:00 : Dîner de la communauté EDT 
