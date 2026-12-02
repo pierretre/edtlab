@@ -8,7 +8,7 @@ description: The goal is to develop a System of Systems approach from the design
   identified in relation to a physical system functionality, and their assembly
   will result in a complete digital twin through aggregation, whose lifecycle
   management will be controllable, just like the physical system.
-filled: true
+filled: false
 references:
   - edt-roadmap
   - russell-1971-system
@@ -25,7 +25,7 @@ contacts:
   - Jannik.Laval@univ-lyon2.fr
   - Sylvain.Guerin@imt-atlantique.fr
 researcher:
-  name: Khaldi Anis Rabah
+  name: N/A
 supervisors:
   - name: Jannik LAVAL
     org: INP-UGA, Verimag
@@ -36,7 +36,7 @@ supervisors:
 host: INP-UGA, Verimag
 startDate: 2026-12-01
 expectedEndDate: 2029-11-30
-researchStatus: ongoing
+researchStatus: planned
 ---
 
 ## Context
