@@ -6,7 +6,21 @@ pc: PC3
 location: "Lille & Rennes, France"
 expectedStartDate: "Fall 2026"  # Expected start date - flexible format: "Spring 2025", "Q2 2025", "2025-06-01", etc.
 publishedDate: 2026-04-09  # Date when job offer was published in YYYY-MM-DD format
-filled: false  # Position availability status: true if position is filled, false if still available
+filled: true  # Position availability status: true if position is filled, false if still available
+researcher:
+  name: "Kellian Leveque"
+  email: "kellian.leveque@inria.fr"
+supervisors:
+  - name: "Romain Rouvoy"
+    org: "University of Lille, Spirals"
+    role: "director"
+  - name: "Quentin Perez"
+    org: "INSA Rennes, DiverSE"
+    role: "co-supervisor"
+funding: "EDT"
+host: "University of Lille"
+startDate: 2026-11-02
+researchStatus: "ongoing"
 description: "PhD position in the area of sustainable middleware for digital twins." # Brief summary of the position (2-3 sentences) for list summary printing. The detailed description goes in the Body section below.
 requirements: ["Master degree in relevant field", "Experience with digital twins", "Programming skills", "Language requirements"] # Some requirements in a list
 contacts: ["romain.rouvoy@univ-lille.fr", "quentin.perez@irisa.fr"]  # Array of contact emails for this position
