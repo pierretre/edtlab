@@ -5,7 +5,7 @@ pc: PC5
 location: "Toulouse, France"
 expectedStartDate: "October 2026"  
 publishedDate: 2026-03-24  
-filled: false  # Position availability status: true if position is filled, false if still available
+filled: true  # Position availability status: true if position is filled, false if still available
 description: "We are seeking a motivated PhD candidate to join the PC5 team working on Human-Digital Twin Interactions. This position focuses on developing innovative immersive solutions to support transitions between the physical referent (PR) and the digital replica (DR) of a Digital Twin (DT)." 
 requirements: ["Master degree in HCI, VR, Computer Science or other relevant fields", "Experience with AR / VR technologies (software, hardware)", "Knowledge in 3D graphics", "Programming skills: c#, Unity"] 
 contacts: ["Emmanuel.Dubois@irit.fr", "cedric.fleury@imt-atlantique.fr", "Louis-pierre.BERGE@cea.fr"]  # Array of contact emails for this position

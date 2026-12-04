@@ -1,12 +1,12 @@
 ---
 # Please respect these sections and template for good integration in the web site
-title: "Automatic construction of a digital model from real-world scenes" # Avoid accents in title
+title: "Automatic construction of a articulated digital model from a real-world scene, based on Machine Learning" # Avoid accents in title
 type: "PhD"  # Options (Limited): "PostDoc", "PhD", "Engineer", "Intern"
 pc: PC5
 location: "Dijon - Paris, France"
 expectedStartDate: "Q4 2026"  # Expected start date - flexible format: "Spring 2025", "Q2 2025", "2025-06-01", etc.
 publishedDate: 2026-04-01  # Date when job offer was published in YYYY-MM-DD format
-filled: false  # Position availability status: true if position is filled, false if still available
+filled: true  # Position availability status: true if position is filled, false if still available
 description: "Extraction of the geometry, the kinematics, and the mechanical properties using machine learning of a single object from videos or photos." # Brief summary of the position (2-3 sentences) for list summury printing. The detailed description goes in the Body section below.
 requirements: ["Master degree in relevant field", "Experience with digital twins", "Programming skills"] # Some requirements in a list
 contacts: ["romain.raffin@ube.fr", "gilles.rougeron@cea.fr", "jeremie.le-garrec@cea.fr"]  # Array of contact emails for this position
