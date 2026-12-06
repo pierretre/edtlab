@@ -1,13 +1,21 @@
 ---
 title: Agents as Run-time Exploratory Programmers for Digital Twins
 type: PhD
-researcher:
-  name: Pierre Treton
-  email: pierre.treton@inria.fr
 pc: PC3
-funding: EDT
 location: Rennes, France
-host: Inria, diverSE
+description: This PhD investigates how LLM-enabled autonomous agents can act as
+  run-time exploratory programmers for digital twins, enabling live what-if
+  scenario exploration without manual implementation of complex language support
+  or state migration, by directly interacting with executing systems through
+  existing interfaces and continuous feedback.
+filled: true
+tags:
+  - llm
+  - agents
+  - live-modeling
+researcher:
+  name: Firstname Lastname
+  email: firstname.lastname@institution.fr
 supervisors:
   - name: Benoit Combemale
     org: Inria & University of Rennes
@@ -15,19 +23,11 @@ supervisors:
   - name: Thomas Degueule
     org: CNRS, LaBRI
     role: co-supervisor
+funding: EDT
+host: Inria, diverSE
 startDate: 2026-10-01
 researchStatus: ongoing
-filled: true
-description: This PhD investigates how LLM-enabled autonomous agents can act as
-  run-time exploratory programmers for digital twins, enabling live what-if
-  scenario exploration without manual implementation of complex language support
-  or state migration, by directly interacting with executing systems through
-  existing interfaces and continuous feedback.
 useCases: []
-tags:
-  - llm
-  - agents
-  - live-modeling
 ---
 
 ## Context
