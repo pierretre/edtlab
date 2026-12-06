@@ -407,164 +407,191 @@ var NewsPreview = createClass({
 });
 
 /**
- * Job Offers Preview Template
- * Matches PositionLayout.astro structure
+ * Positions Preview Template
+ * Matches PositionLayout.astro structure (open position view, and the
+ * "occupied" ongoing-research view once `researcher` is filled in).
  */
+var POSITION_LABELS = {
+    en: {
+        types: { PhD: 'PhD', PostDoc: 'Postdoc', Engineer: 'Engineer', Intern: 'Intern', Others: 'Others' },
+        funding: { EDT: 'EDT', external: 'External' },
+        status: { planned: 'Planned', ongoing: 'Ongoing', completed: 'Completed', paused: 'Paused', withdrawn: 'Withdrawn' },
+        filled: 'Position Filled',
+        backCareers: 'Back to Open Positions',
+        backProject: 'Back to project',
+        supervisedBy: 'supervised by',
+        startDate: 'Start date',
+        showEmail: 'Show email',
+        location: 'Location',
+        expectedStart: 'Expected Start',
+        references: 'References',
+        publications: 'Publications',
+        requirements: 'Requirements',
+        readyToApply: 'Ready to Apply?',
+        applicationInstructions: 'Send us your application including CV, cover letter, and relevant documents.',
+        applyNow: 'Apply Now',
+        viewAll: 'View All Positions',
+        filledMessage: 'This position has been filled. Please check our other available opportunities.',
+        lastUpdated: 'Last updated'
+    },
+    fr: {
+        types: { PhD: 'Doctorat', PostDoc: 'Postdoc', Engineer: 'Ingénieur', Intern: 'Stage', Others: 'Autres' },
+        funding: { EDT: 'EDT', external: 'Externe' },
+        status: { planned: 'Prévue', ongoing: 'En cours', completed: 'Achevée', paused: 'Suspendue', withdrawn: 'Abandonnée' },
+        filled: 'Poste pourvu',
+        backCareers: 'Retour aux Postes Ouverts',
+        backProject: 'Retour au projet',
+        supervisedBy: 'encadré par',
+        startDate: 'Démarrage',
+        showEmail: "Afficher l'email",
+        location: 'Localisation',
+        expectedStart: 'Début prévu',
+        references: 'Références',
+        publications: 'Publications',
+        requirements: 'Prérequis',
+        readyToApply: 'Prêt à postuler ?',
+        applicationInstructions: 'Envoyez-nous votre candidature avec CV, lettre de motivation et documents pertinents.',
+        applyNow: 'Postuler',
+        viewAll: 'Voir tous les postes',
+        filledMessage: "Ce poste a été pourvu. Consultez nos autres opportunités.",
+        lastUpdated: 'Dernière mise à jour'
+    }
+};
+
 var PositionsPreview = createClass({
     render: function () {
         var entry = this.props.entry;
         var widgetFor = this.props.widgetFor;
         var data = entry.get('data').toJS();
 
-        // Badge class based on type
-        var typeBadgeClass = {
-            'phd': 'bg-blue-bell-200 text-blue-bell-900 border',
-            'postdoc': 'bg-blue-bell-200 text-blue-bell-900 border',
-            'engineer': 'bg-tertiary-200 text-tertiary-900 border',
-            'intern': 'bg-gray-200 text-gray-800 border',
-            'others': 'bg-gray-200 text-gray-800 border'
+        var lang = data.lang === 'fr' ? 'fr' : 'en';
+        var L = POSITION_LABELS[lang];
+        var researcher = data.researcher && (data.researcher.name || data.researcher.email) ? data.researcher : null;
+        var occupied = !!researcher;
+        var supervisors = (data.supervisors || []).filter(function (s) { return s && s.name; });
+
+        var badgeBase = 'inline-flex items-center px-3 py-1 rounded-full text-sm font-medium border ';
+        var badges = [];
+        if (data.pc) badges.push({ label: data.pc, cls: getBadgeClasses(data.pc) });
+        (data.tags || []).forEach(function (tag) {
+            if (tag && String(tag).trim()) badges.push({ label: tag, cls: getBadgeClasses(tag) });
+        });
+        if (data.type) badges.push({ label: L.types[data.type] || data.type, cls: 'bg-blue-bell-200 text-blue-bell-900' });
+        if (occupied && data.funding) badges.push({ label: L.funding[data.funding] || data.funding, cls: 'bg-gray-100 text-gray-800' });
+        if (occupied && data.researchStatus) badges.push({ label: L.status[data.researchStatus] || data.researchStatus, cls: 'bg-gray-100 text-gray-800' });
+        if (!occupied && data.filled) badges.push({ label: L.filled, cls: 'bg-gray-200 text-gray-800' });
+
+        var pinIcon = h('svg', { className: 'w-5 h-5 mr-3 text-gray-500', fill: 'none', stroke: 'currentColor', viewBox: '0 0 24 24' },
+            h('path', { strokeLinecap: 'round', strokeLinejoin: 'round', strokeWidth: '2', d: 'M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z' }),
+            h('path', { strokeLinecap: 'round', strokeLinejoin: 'round', strokeWidth: '2', d: 'M15 11a3 3 0 11-6 0 3 3 0 016 0z' })
+        );
+        var calIcon = h('svg', { className: 'w-5 h-5 mr-3 text-gray-500', fill: 'none', stroke: 'currentColor', viewBox: '0 0 24 24' },
+            h('path', { strokeLinecap: 'round', strokeLinejoin: 'round', strokeWidth: '2', d: 'M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z' })
+        );
+
+        // Meta block: ongoing-research view vs open-position view
+        var meta;
+        if (occupied) {
+            meta = h('div', { className: 'flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-gray-600 mb-4' },
+                h('div', { className: 'flex items-center' },
+                    h('span', { className: 'font-medium text-gray-800' }, researcher.name),
+                    researcher.email && h('a', {
+                        href: 'mailto:' + researcher.email,
+                        className: 'text-primary-600 hover:underline ml-1'
+                    }, researcher.email),
+                    supervisors.length > 0 && h('span', { className: 'text-gray-500 ml-1' },
+                        ' · ' + L.supervisedBy + ' ' + supervisors.map(function (s) { return s.name; }).join(', ')
+                    )
+                ),
+                h('div', { className: 'flex items-center' },
+                    h('span', {}, data.location),
+                    data.host && h('span', { className: 'text-gray-500 ml-1' }, ' · ' + data.host)
+                ),
+                data.startDate && h('div', { className: 'flex items-center' },
+                    h('span', {},
+                        L.startDate + ': ' + formatDate(data.startDate, lang),
+                        data.expectedEndDate && h('span', { className: 'text-gray-500' },
+                            ' → ' + formatDate(data.expectedEndDate, lang)
+                        )
+                    )
+                )
+            );
+        } else {
+            meta = h('div', { className: 'grid grid-cols-1 md:grid-cols-2 gap-4 p-6 bg-gray-50 rounded-lg border' },
+                h('div', { className: 'flex items-center text-gray-700' },
+                    pinIcon,
+                    h('div', {},
+                        h('span', { className: 'text-sm font-medium text-gray-500' }, L.location),
+                        h('p', { className: 'font-medium my-0' }, data.location)
+                    )
+                ),
+                data.expectedStartDate && h('div', { className: 'flex items-center text-gray-700' },
+                    calIcon,
+                    h('div', {},
+                        h('span', { className: 'text-sm font-medium text-gray-500' }, L.expectedStart),
+                        h('p', { className: 'font-medium my-0 ' + (data.filled ? 'text-gray-500' : 'text-green-600') }, data.expectedStartDate)
+                    )
+                )
+            );
+        }
+
+        var numbered = function (items) {
+            return h('div', { className: 'space-y-1' },
+                items.map(function (item, i) {
+                    return h('div', { key: i, className: 'flex items-baseline gap-2' },
+                        h('span', { className: 'text-sm text-gray-500 font-medium shrink-0' }, '[' + (i + 1) + ']'),
+                        h('span', { className: 'text-gray-700' }, item)
+                    );
+                })
+            );
         };
-        var typeBadgeLabel = {
-            'phd': 'PhD',
-            'postdoc': 'Post-doc',
-            'engineer': 'Engineer',
-            'intern': 'Internship',
-            'others': 'Others'
-        };
-        var typeKey = ((data.type || '') + '').toLowerCase();
-        var badgeClass = typeBadgeClass[typeKey] || typeBadgeClass.phd;
-        var badgeLabel = typeBadgeLabel[typeKey] || data.type;
+        var publications = (data.publications || []).filter(Boolean);
 
         var content = [
             // Back link
             h('div', { className: 'mb-6' },
-                h('a', {
-                    href: '#',
-                    className: 'inline-flex items-center text-primary-600 hover:text-primary-800 text-sm font-medium'
-                },
-                    h('svg', {
-                        className: 'w-4 h-4 mr-2',
-                        fill: 'none',
-                        stroke: 'currentColor',
-                        viewBox: '0 0 24 24'
-                    },
-                        h('path', {
-                            strokeLinecap: 'round',
-                            strokeLinejoin: 'round',
-                            strokeWidth: '2',
-                            d: 'M15 19l-7-7 7-7'
-                        })
+                h('a', { href: '#', className: 'inline-flex items-center text-primary-600 hover:text-primary-800 text-sm font-medium' },
+                    h('svg', { className: 'w-4 h-4 mr-2', fill: 'none', stroke: 'currentColor', viewBox: '0 0 24 24' },
+                        h('path', { strokeLinecap: 'round', strokeLinejoin: 'round', strokeWidth: '2', d: 'M15 19l-7-7 7-7' })
                     ),
-                    'Back to Careers'
+                    occupied && data.pc ? L.backProject + ' ' + data.pc : L.backCareers
                 )
             ),
 
             // Header
             h('header', { className: 'mb-8' },
-                // Badges
                 h('div', { className: 'flex flex-wrap gap-2 mb-4' },
-                    // Type badge
-                    h('span', {
-                        className: 'inline-flex items-center px-3 py-1 rounded-full text-sm font-medium ' + badgeClass
-                    }, badgeLabel),
-                    // PC badge
-                    data.pc && h('span', {
-                        className: 'inline-flex items-center px-3 py-1 rounded-full text-sm font-medium border ' + getBadgeClasses(data.pc)
-                    }, data.pc),
-                    // Tags badges
-                    data.tags && data.tags.map(function (tag, i) {
-                        return h('span', {
-                            key: i,
-                            className: 'inline-flex items-center px-3 py-1 rounded-full text-sm font-medium border ' + getBadgeClasses(tag)
-                        }, tag);
-                    }),
-                    // Filled badge
-                    data.filled && h('span', {
-                        className: 'inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-gray-200 text-gray-800 border'
-                    }, 'Position Filled')
+                    badges.map(function (b, i) {
+                        return h('span', { key: i, className: badgeBase + b.cls }, b.label);
+                    })
                 ),
-
-                // Title
                 h('h1', { className: 'text-4xl font-bold text-gray-900 mb-4' }, data.title),
-
-                // Meta box
-                h('div', { className: 'grid grid-cols-1 md:grid-cols-2 gap-4 p-6 bg-gray-50 rounded-lg border' },
-                    // Location
-                    h('div', { className: 'flex items-center text-gray-700' },
-                        h('svg', {
-                            className: 'w-5 h-5 mr-3 text-gray-500',
-                            fill: 'none',
-                            stroke: 'currentColor',
-                            viewBox: '0 0 24 24'
-                        },
-                            h('path', {
-                                strokeLinecap: 'round',
-                                strokeLinejoin: 'round',
-                                strokeWidth: '2',
-                                d: 'M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z'
-                            }),
-                            h('path', {
-                                strokeLinecap: 'round',
-                                strokeLinejoin: 'round',
-                                strokeWidth: '2',
-                                d: 'M15 11a3 3 0 11-6 0 3 3 0 016 0z'
-                            })
-                        ),
-                        h('div', {},
-                            h('span', { className: 'text-sm font-medium text-gray-500' },
-                                'Location'
-                            ),
-                            h('p', { className: 'font-medium' }, data.location)
-                        )
-                    ),
-                    // Expected Start Date
-                    h('div', { className: 'flex items-center text-gray-700' },
-                        h('svg', {
-                            className: 'w-5 h-5 mr-3 text-gray-500',
-                            fill: 'none',
-                            stroke: 'currentColor',
-                            viewBox: '0 0 24 24'
-                        },
-                            h('path', {
-                                strokeLinecap: 'round',
-                                strokeLinejoin: 'round',
-                                strokeWidth: '2',
-                                d: 'M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z'
-                            })
-                        ),
-                        h('div', {},
-                            h('span', { className: 'text-sm font-medium text-gray-500' },
-                                'Expected Start'
-                            ),
-                            h('p', {
-                                className: 'font-medium ' + (data.filled ? 'text-gray-500' : 'text-green-600')
-                            }, data.expectedStartDate)
-                        )
-                    )
-                )
+                meta
             ),
 
-            // Content
+            // Body
             h('div', { className: 'prose prose-lg max-w-none prose-headings:text-gray-900 prose-a:text-primary-600 prose-a:no-underline hover:prose-a:underline' }, widgetFor('body')),
 
-            // Requirements Section
-            data.requirements && data.requirements.length > 0 && h('section', { className: 'mt-8 p-6 bg-primary-50 rounded-lg border border-primary-200' },
-                h('h2', { className: 'text-xl font-semibold text-primary-800 mb-4' },
-                    'Requirements'
-                ),
+            // References
+            data.references && data.references.length > 0 && h('section', { className: 'mt-8' },
+                h('h3', { className: 'text-lg font-semibold text-gray-900 mb-4' }, L.references),
+                numbered(data.references)
+            ),
+
+            // Publications (ongoing view only)
+            occupied && publications.length > 0 && h('section', { className: 'mt-8' },
+                h('h3', { className: 'text-lg font-semibold text-gray-900 mb-4' }, L.publications),
+                numbered(publications)
+            ),
+
+            // Requirements (open view only)
+            !occupied && data.requirements && data.requirements.length > 0 && h('section', { className: 'mt-8 p-6 bg-primary-50 rounded-lg border-2 border-primary-200' },
+                h('h2', { className: 'text-xl mt-0 font-semibold text-primary-800 mb-4' }, L.requirements),
                 h('ul', { className: 'space-y-2' },
                     data.requirements.map(function (req, i) {
                         return h('li', { key: i, className: 'flex items-start' },
-                            h('svg', {
-                                className: 'w-5 h-5 text-primary-600 mr-3 mt-0.5 flex-shrink-0',
-                                fill: 'currentColor',
-                                viewBox: '0 0 20 20'
-                            },
-                                h('path', {
-                                    fillRule: 'evenodd',
-                                    d: 'M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z',
-                                    clipRule: 'evenodd'
-                                })
+                            h('svg', { className: 'w-5 h-5 text-primary-600 mr-3 mt-0.5 flex-shrink-0', fill: 'currentColor', viewBox: '0 0 20 20' },
+                                h('path', { fillRule: 'evenodd', clipRule: 'evenodd', d: 'M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z' })
                             ),
                             h('span', { className: 'text-gray-700' }, req)
                         );
@@ -572,54 +599,26 @@ var PositionsPreview = createClass({
                 )
             ),
 
-            // Application CTA or Filled Message
-            !data.filled ? h('section', { className: 'mt-8 p-6 bg-gradient-to-r from-primary-600 to-primary-700 rounded-lg text-white' },
-                h('h2', { className: 'text-xl font-semibold mb-3 text-white' },
-                    'Ready to Apply?'
-                ),
-                h('p', { className: 'mb-4 text-primary-100' },
-                    'Send your application with your CV and cover letter.'
-                ),
+            // Apply CTA (open, not filled)
+            !occupied && !data.filled && h('section', { className: 'mt-8 p-6 bg-gradient-to-r from-primary-600 to-primary-700 rounded-lg text-white' },
+                h('h2', { className: 'text-xl mt-0 font-semibold mb-3 text-blue-50' }, L.readyToApply),
+                h('p', { className: 'mb-4 text-primary-100' }, L.applicationInstructions),
                 h('div', { className: 'flex flex-col sm:flex-row gap-3' },
-                    h('a', {
-                        href: '#',
-                        className: 'inline-flex items-center justify-center px-6 py-3 bg-white text-primary-700 font-medium rounded-lg hover:bg-gray-50 transition-colors duration-200'
-                    },
-                        h('svg', {
-                            className: 'w-5 h-5 mr-2',
-                            fill: 'none',
-                            stroke: 'currentColor',
-                            viewBox: '0 0 24 24'
-                        },
-                            h('path', {
-                                strokeLinecap: 'round',
-                                strokeLinejoin: 'round',
-                                strokeWidth: '2',
-                                d: 'M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z'
-                            })
-                        ),
-                        'Apply Now'
-                    ),
-                    h('a', {
-                        href: '#',
-                        className: 'inline-flex items-center justify-center px-6 py-3 bg-primary-500 text-white font-medium rounded-lg hover:bg-primary-600 transition-colors duration-200'
-                    },
-                        'View All Positions'
-                    )
+                    h('a', { href: '#', className: 'inline-flex items-center justify-center px-6 py-3 bg-white text-primary-700 font-medium rounded-lg hover:bg-gray-50 transition-colors duration-200' }, L.applyNow),
+                    h('a', { href: '#', className: 'btn-primary-light font-medium' }, L.viewAll)
                 )
-            ) : h('section', { className: 'mt-8 p-6 bg-gray-100 rounded-lg border' },
-                h('h2', { className: 'text-xl font-semibold mb-3 text-gray-700' },
-                    'Position Filled'
-                ),
-                h('p', { className: 'mb-4 text-gray-600' },
-                    'This position has been filled. Check out our other opportunities.'
-                ),
-                h('a', {
-                    href: '#',
-                    className: 'inline-flex items-center justify-center px-6 py-3 bg-primary-600 text-white font-medium rounded-lg hover:bg-primary-700 transition-colors duration-200'
-                },
-                    'View All Positions'
-                )
+            ),
+
+            // Filled message (filled, no researcher yet)
+            !occupied && data.filled && h('section', { className: 'mt-8 p-6 bg-gray-100 rounded-lg border' },
+                h('h2', { className: 'text-xl font-semibold mb-3 text-gray-700' }, L.filled),
+                h('p', { className: 'mb-4 text-gray-600' }, L.filledMessage),
+                h('a', { href: '#', className: 'btn-primary' }, L.viewAll)
+            ),
+
+            // Last updated (ongoing view only)
+            occupied && data.lastUpdated && h('p', { className: 'text-sm text-gray-500 mt-8' },
+                L.lastUpdated + ': ' + formatDate(data.lastUpdated, lang)
             )
         ];
 

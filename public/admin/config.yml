@@ -119,7 +119,7 @@ collections:
         hint: "Fill in once the position is filled, to switch this page to the ongoing-research view"
         fields:
           - { label: "Name", name: "name", widget: "string", required: true }
-          - { label: "Email", name: "email", widget: "email", required: false }
+          - { label: "Email", name: "email", widget: "string", required: false, pattern: ["^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$", "Must be a valid email address"], hint: "Optional. Shown on the page behind a 'Show email' button" }
       - label: "Supervisors"
         name: "supervisors"
         widget: "list"

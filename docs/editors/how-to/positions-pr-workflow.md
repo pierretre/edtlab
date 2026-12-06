@@ -93,6 +93,35 @@ researchStatus: "ongoing" # planned | ongoing | completed | paused | withdrawn
 
 The `requirements`, `contacts`, and apply-now fields are simply ignored once `researcher` is set — there's no need to remove them.
 
+**Example diff** (`phd-pc2-phd9-example-topic-en.md`; the `-fr.md` file gets the same change):
+
+```diff
+ ---
+ title: Example PhD Topic on Digital Twin Federation
+ type: PhD
+ pc: PC2
+-filled: false
++filled: true
++researcher:
++  name: "Firstname Lastname"
++  email: "firstname.lastname@institution.fr"
+ funding: EDT
+ supervisors:
+   - name: Supervisor Name
+     org: Institution — Team
++startDate: 2026-10-01
++expectedEndDate: 2029-10-01
++researchStatus: ongoing
+ ---
+ ...
+-## Work Environment
+-We are looking for a candidate...
++## Progress
++Started in October 2026...
+```
+
+The body (everything after the closing `---`) can be updated in the same PR, e.g. replacing the "looking for a candidate" wording. Keep the `-en.md` and `-fr.md` files in sync.
+
 **Checklist for this PR:**
 
 - [ ] `filled: true` set in both `-en.md` and `-fr.md`
@@ -118,6 +147,34 @@ publications:
   - "2026-yourname-paper-slug" # slug of an entry in src/content/publications
 lastUpdated: 2026-09-04 # bump this whenever you edit the record
 ```
+
+**Example diff** (a paper is published, a use case is linked, and the end date shifts):
+
+```diff
+ researcher:
+   name: Firstname Lastname
+ startDate: 2025-10-01
+-expectedEndDate: 2028-10-01
++expectedEndDate: 2029-01-31
+ researchStatus: ongoing
++useCases:
++  - title: Thermal-hydraulic loop hybrid model
++    ref: uc05-example-slug
++publications:
++  - 2026-yourname-paper-slug
+-lastUpdated: 2026-03-12
++lastUpdated: 2026-09-04
+ ---
+ ...
+ ## Progress
+-Started in October 2025: state of the art on digital twin federation.
++State of the art completed in spring 2026; first paper accepted in September 2026.
++
++## Use cases
++- Thermal-hydraulic loop hybrid model (`uc05-example-slug`)
+```
+
+Body text can be updated in the same PR; mirror it in the other language file.
 
 You don't need to touch `title`, `filename`, `pc`, `type`, or `location` — those are set once and belong to the editor/hiring process. If any of those need to change (e.g. you moved host institutions), mention it in the PR description so a reviewer can double check the project page still makes sense.
 
