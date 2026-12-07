@@ -149,7 +149,7 @@ export const ui = {
         'positions.funding-funded-by': 'is funded by',
 
         // Ongoing / occupied positions (maintained by the researcher once filled)
-        'positions.ongoing.title': 'Ongoing Research Positions',
+        'positions.ongoing.title': 'Research Activities',
         'positions.supervised-by': 'supervised by',
         'positions.start-date': 'Start date',
         'positions.related-use-cases': 'Related use cases',
@@ -405,8 +405,9 @@ export const ui = {
         'page.back-home': 'Back to home',
         'project-hero.related-publications-button': 'See Publications',
         'projects.related-publications.view-all': 'View all publications',
-        'projects.related-publications.title': 'Related publications',
-        'projects.related-positions.title': 'Related positions',
+        'projects.related-publications.title': 'Project publications',
+        'projects.related-positions.title': 'Open positions',
+        'projects.related-positions.title-one': 'Open position',
         'projects.related-positions.view-all': 'View all positions',
         'projects.related-news-events.title': 'Related news',
         'projects.related-news-events.view-all': 'View all news',
@@ -587,7 +588,7 @@ export const ui = {
         'positions.funding-funded-by': 'est financé par',
 
         // Postes occupés / travaux de recherche en cours (maintenus par le chercheur)
-        'positions.ongoing.title': 'Travaux de recherche en cours',
+        'positions.ongoing.title': 'Activités de recherche',
         'positions.supervised-by': 'encadré par',
         'positions.start-date': 'Démarrage',
         'positions.related-use-cases': 'Cas d\'usage liés',
@@ -843,8 +844,9 @@ export const ui = {
         'page.back-home': 'Retour à l\'accueil',
         'project-hero.related-publications-button': 'Voir les Publications',
         'projects.related-publications.view-all': 'Voir toutes les publications',
-        'projects.related-publications.title': 'Publications liées',
-        'projects.related-positions.title': 'Postes liés',
+        'projects.related-publications.title': 'Publications du projet',
+        'projects.related-positions.title': 'Postes ouverts',
+        'projects.related-positions.title-one': 'Poste ouvert',
         'projects.related-positions.view-all': 'Voir tous les postes',
         'projects.related-news-events.title': 'Actualités',
         'projects.related-news-events.view-all': 'Voir toutes les actualités',

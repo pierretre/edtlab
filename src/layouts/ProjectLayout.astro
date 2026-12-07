@@ -47,12 +47,15 @@ const projectId =
                 >
                     <slot />
 
-                    <!-- Related Publications Section -->
                     <div class="mt-8 space-y-6">
+                        <!-- Research Activities (occupied positions) -->
+                        <RelatedPositions project={projectId} section="ongoing" />
+
+                        <!-- Project publications -->
                         <RelatedPublications project={projectId} />
 
-                        <!-- Related Positions (open + ongoing/occupied) -->
-                        <RelatedPositions project={projectId} />
+                        <!-- Open positions -->
+                        <RelatedPositions project={projectId} section="open" />
 
                         <!-- Related News & Events -->
                         <RelatedNews project={projectId} />

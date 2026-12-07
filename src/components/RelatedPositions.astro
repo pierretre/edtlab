@@ -7,9 +7,10 @@ import { formatDate } from "@utils/date";
 
 export interface Props {
     project?: string;
+    section?: "open" | "ongoing";
 }
 
-const { project } = Astro.props as Props;
+const { project, section } = Astro.props as Props;
 
 const lang = getLangFromUrl(Astro.url) as "en" | "fr";
 const t = useTranslations(lang);
@@ -38,13 +39,15 @@ if (project) {
 ---
 
 <!-- Related Open Positions Section -->{
-    openPositions.length > 0 && (
+    section !== "ongoing" && openPositions.length > 0 && (
         <div class="bg-white rounded-lg shadow-sm p-6 border border-gray-200">
             <h2
                 id="related-positions"
                 class="font-semibold text-gray-900 mb-4 mt-0"
             >
-                {t("projects.related-positions.title")}
+                {openPositions.length === 1
+                    ? t("projects.related-positions.title-one")
+                    : t("projects.related-positions.title")}
             </h2>
 
             <div class="grid grid-cols-1 gap-4">
@@ -71,7 +74,7 @@ if (project) {
 }
 
 <!-- Ongoing Positions Section -->{
-    ongoingPositions.length > 0 && (
+    section !== "open" && ongoingPositions.length > 0 && (
         <div class="bg-white rounded-lg shadow-sm p-6 border border-gray-200">
             <h2
                 id="ongoing-positions"

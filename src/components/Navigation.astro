@@ -77,7 +77,7 @@ const currentPath = Astro.url.pathname.replace(/\/$/, "");
                                             data-desktop-dropdown-toggle
                                             aria-haspopup="true"
                                             aria-expanded="false"
-                                            class={`relative flex items-center gap-1 py-1 px-1 text-gray-900 transition-colors duration-300 ease-in-out cursor-pointer bg-transparent border-0
+                                            class={`relative flex items-center gap-1 py-1 px-1 font-normal text-gray-900 transition-colors duration-300 ease-in-out cursor-pointer bg-transparent border-0
                                             before:absolute before:bottom-0 before:left-0 before:h-0.5
                                             before:bg-primary-600 before:transition-all before:duration-500 before:ease-in-out
                                             ${isActive ? "text-primary-600 before:w-full" : "before:w-0"}`}
@@ -124,7 +124,7 @@ const currentPath = Astro.url.pathname.replace(/\/$/, "");
                                                                     currentPath.startsWith(
                                                                         `/${lang}/${sub.href}/`,
                                                                     )
-                                                                        ? "text-primary-600 font-medium"
+                                                                        ? "text-primary-600"
                                                                         : ""
                                                                 }`}
                                                                 role="menuitem"
@@ -284,7 +284,7 @@ const currentPath = Astro.url.pathname.replace(/\/$/, "");
                                             currentPath.startsWith(
                                                 `/${lang}/${item.href}/`,
                                             )
-                                                ? "text-primary-600 font-medium"
+                                                ? "text-primary-600"
                                                 : "text-gray-600 hover:text-primary-600"
                                         }`}
                                     >
