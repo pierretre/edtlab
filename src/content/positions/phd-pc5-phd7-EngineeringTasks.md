@@ -12,7 +12,7 @@ supervisors:
     role: co-supervisor
 startDate: 2026-09-01
 researchStatus: ongoing
-filled: false
+filled: true
 location: "Rennes, France"
 expectedStartDate: "Autumn 2026"
 publishedDate: 2026-03-25
