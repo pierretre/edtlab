@@ -1,16 +1,26 @@
 ---
-# Please respect these sections and template for good integration in the web site
-title: "Methodology for Engineering Digital Twins" 
-type: "PostDoc"  
+title: Methodology for Engineering Digital Twins
+type: PostDoc
 pc: PC3
-location: "Toulouse, France"
-expectedStartDate: "Spring 2026"
-publishedDate: 2026-03-18  
-filled: false  
-description: "The goal is to define a generic methodology that covers the whole digital twin lifecycle." 
-requirements: ["PhD in computer science", "Programming skills", "Modeling skills", "Experience with digital twins development"] 
-contacts: ["Sophie.Ebersold@univ-tlse2.fr", "marcos.didonetdelfabro@cea.fr"] 
-lang: "en"
+location: Toulouse, France
+description: The goal is to define a generic methodology that covers the whole
+  digital twin lifecycle.
+filled: true
+lang: en
+expectedStartDate: Spring 2026
+publishedDate: 2026-03-18
+requirements:
+  - PhD in computer science
+  - Programming skills
+  - Modeling skills
+  - Experience with digital twins development
+contacts:
+  - Sophie.Ebersold@univ-tlse2.fr
+  - marcos.didonetdelfabro@cea.fr
+researcher:
+  name: Meriem Smati
+  email: meriem.smati@irit.fr
+startDate: 2026-12-01
 ---
 
 ## Context
