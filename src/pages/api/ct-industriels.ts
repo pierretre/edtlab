@@ -8,6 +8,7 @@ interface JoinFormData {
     name: string;
     email: string;
     institution: string;
+    jobFunction: string;
     motivation: string;
     consentCtIndustriels: boolean;
     mailingList: boolean;
@@ -27,6 +28,7 @@ const generateEmailHtml = (data: JoinFormData): string => {
             ${emailField('Nom :', escapeHtml(data.name))}
             ${emailField('Email :', `&lt;${escapeHtml(data.email)}&gt;`)}
             ${emailField('Institution :', escapeHtml(data.institution))}
+            ${emailField('Function :', escapeHtml(data.jobFunction))}
             ${emailMessageField('Pourquoi rejoindre le comité :', escapeMultiline(data.motivation))}
             ${emailField('Adhésion au CT industriels :', yes)}
             ${emailField('Inscription liste de diffusion EDT :', mailing)}`
@@ -35,14 +37,14 @@ const generateEmailHtml = (data: JoinFormData): string => {
 
 export const POST = createEmailRoute<JoinFormData>({
     name: 'CT industriels join request',
-    validate: ({ name, email, institution, motivation, consentCtIndustriels, mailingList }) => {
-        if (!name || !email || !institution || !motivation || consentCtIndustriels === undefined || mailingList === undefined) {
+    validate: ({ name, email, institution, jobFunction, motivation, consentCtIndustriels, mailingList }) => {
+        if (!name || !email || !institution || !motivation || !jobFunction || consentCtIndustriels === undefined || mailingList === undefined) {
             return { error: 'Missing required fields' };
         }
         if (!consentCtIndustriels) {
             return { error: 'All consents must be accepted' };
         }
-        return { data: { name, email, institution, motivation, consentCtIndustriels, mailingList: !!mailingList } };
+        return { data: { name, email, institution, jobFunction, motivation, consentCtIndustriels, mailingList: !!mailingList } };
     },
     send: (data) => sendEmail({
         tag: 'ct-industriels',
