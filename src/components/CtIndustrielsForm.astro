@@ -78,6 +78,24 @@ const apiUrl = "/api/ct-industriels";
         <div id="institution-error" class="mt-1 text-sm text-red-600 hidden" role="alert" aria-live="polite"></div>
     </div>
 
+    <!-- Function -->
+    <div>
+        <label for="jobFunction" class="block mb-2 text-sm font-medium text-gray-900">
+            {t("ct-industriels.form.function")}
+            <span class="text-red-500" aria-label={t("ct-industriels.form.required")}>*</span>
+        </label>
+        <input
+            type="text"
+            id="jobFunction"
+            name="jobFunction"
+            placeholder={t("ct-industriels.form.function-placeholder")}
+            required
+            aria-describedby="jobFunction-error"
+            autocomplete="organization-title"
+        />
+        <div id="jobFunction-error" class="mt-1 text-sm text-red-600 hidden" role="alert" aria-live="polite"></div>
+    </div>
+
     <!-- Why joining -->
     <div>
         <label for="motivation" class="block mb-2 text-sm font-medium text-gray-900">
@@ -303,6 +321,7 @@ const apiUrl = "/api/ct-industriels";
                 name: formData.get("name"),
                 email: formData.get("email"),
                 institution: formData.get("institution"),
+                jobFunction: formData.get("jobFunction"),
                 motivation: formData.get("motivation"),
                 consentCtIndustriels: form.querySelector("#consentCtIndustriels").checked,
                 mailingList: form.querySelector("#consentMailingList").checked,
