@@ -1,11 +1,38 @@
 ---
-title: "Federation of data and models to define digital twins"
-type: "PhD" 
+title: Federation of data and models to define digital twins
+type: PhD
 pc: PC2
-location: "Brest, France"
-expectedStartDate: "Autumn 2026" 
-publishedDate: 2026-03-16 
-host: IMT-Atlantique, Lab-STICC (P4S)
+location: Brest, France
+description: "The digital twin is a repository of knowledge that must be modeled
+  and constructed from highly heterogeneous sources of information. This
+  heterogeneity has several sources: the nature of the information, but also its
+  temporality (real time, futures, pasts). The aim of this thesis is to overcome
+  this obstacle of heterogeneity."
+filled: true
+references:
+  - edt-roadmap
+  - jean-christophe-nd-10
+  - sylvain-2023-fml
+  - sylvain-2022-multilevel
+  - fahad-2018-bridging
+  - gwendal-2025-automating
+  - antoine-2023-software
+  - meriem-2025-digital
+  - hartmann-2019-greycat
+  - anna-2023-combining
+expectedStartDate: Autumn 2026
+publishedDate: 2026-03-16
+requirements:
+  - Master degree in computer science
+  - Programming skills
+  - Modelling skills
+  - Experience with digital twins is a plus
+contacts:
+  - antoine.beugnard@imt-atlantique.fr
+  - Jean-Marc.Jezequel@irisa.fr
+researcher:
+  name: Fodoo Yemeli Ronice Diomel
+  email: ronice.yemeli@imt-atlantique.fr
 supervisors:
   - name: Antoine BEUGNARD
     org: IMT-Atlantique, Lab-STICC (P4S)
@@ -13,25 +40,9 @@ supervisors:
   - name: Jean-Marc Jézéquel
     org: Univ. Rennes, DiverSE
     role: co-supervisor
+host: IMT-Atlantique, Lab-STICC (P4S)
 startDate: 2026-09-01
 researchStatus: ongoing
-filled: true
-researcher:
-    name: Ilyes TAHA KERZABI
-description: "The digital twin is a repository of knowledge that must be modeled and constructed from highly heterogeneous sources of information. This heterogeneity has several sources: the nature of the information, but also its temporality (real time, futures, pasts). The aim of this thesis is to overcome this obstacle of heterogeneity."
-requirements: ["Master degree in computer science", "Programming skills", "Modelling skills", "Experience with digital twins is a plus"]
-contacts: ["antoine.beugnard@imt-atlantique.fr", "Jean-Marc.Jezequel@irisa.fr"] 
-references:
-  - "edt-roadmap"
-  - "jean-christophe-nd-10"
-  - "sylvain-2023-fml"
-  - "sylvain-2022-multilevel"
-  - "fahad-2018-bridging"
-  - "gwendal-2025-automating"
-  - "antoine-2023-software"
-  - "meriem-2025-digital"
-  - "hartmann-2019-greycat"
-  - "anna-2023-combining"
 ---
 
 ## Context
