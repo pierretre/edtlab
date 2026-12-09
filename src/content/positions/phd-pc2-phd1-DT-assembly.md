@@ -32,7 +32,7 @@ contacts:
   - Jean-Marc.Jezequel@irisa.fr
 researcher:
   name: Fodoo Yemeli Ronice Diomel
-  email: ""
+  email: ronice.yemeli@imt-atlantique.fr
 supervisors:
   - name: Antoine BEUGNARD
     org: IMT-Atlantique, Lab-STICC (P4S)
