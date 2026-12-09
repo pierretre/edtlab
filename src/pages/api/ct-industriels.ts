@@ -8,6 +8,7 @@ interface JoinFormData {
     name: string;
     email: string;
     institution: string;
+    function:string;
     motivation: string;
     consentCtIndustriels: boolean;
     mailingList: boolean;
@@ -27,6 +28,7 @@ const generateEmailHtml = (data: JoinFormData): string => {
             ${emailField('Nom :', escapeHtml(data.name))}
             ${emailField('Email :', `&lt;${escapeHtml(data.email)}&gt;`)}
             ${emailField('Institution :', escapeHtml(data.institution))}
+            ${emailField('Function :', escapeHtml(data.function))}
             ${emailMessageField('Pourquoi rejoindre le comité :', escapeMultiline(data.motivation))}
             ${emailField('Adhésion au CT industriels :', yes)}
             ${emailField('Inscription liste de diffusion EDT :', mailing)}`
