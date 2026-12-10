@@ -111,7 +111,7 @@ collections:
       - { label: "Requirements", name: "requirements", widget: "list", required: false, default: ["Fluency in English and French"], hint: "List of key requirements for the position (separated by comma)", allow_add: true }
       - { label: "Contacts", name: "contacts", widget: "list", required: false, default: [], hint: "List of contact emails (separated by comma)", allow_add: true }
       - { label: "Partner", name: "partner", widget: "string", required: false, hint: "Partner organization co-hosting this position, if any" }
-      - { label: "External URL", name: "externalUrl", widget: "string", required: false, hint: "Link to the full offer if hosted externally" }
+      - { label: "External URL / offer PDF", name: "externalUrl", widget: "file", required: false, media_folder: "/public/media/job-offers", public_folder: "/media/job-offers", hint: "Link to the full offer if hosted externally, or upload/pick the offer PDF (stored in public/media/job-offers)" }
       - label: "Researcher"
         name: "researcher"
         widget: "object"

@@ -6,6 +6,7 @@ import sitemap from "@astrojs/sitemap";
 import partytown from "@astrojs/partytown";
 import tailwindcss from '@tailwindcss/vite';
 import emailObfuscator from './src/remark/email-obfuscator.js';
+import imageSize from './src/remark/image-size.js';
 
 // https://astro.build/config
 export default defineConfig({
@@ -69,7 +70,8 @@ export default defineConfig({
       theme: 'github-light',
     },
     remarkPlugins: [
-      emailObfuscator
+      emailObfuscator,
+      imageSize
     ],
     rehypePlugins: [
     ]
@@ -80,7 +82,8 @@ export default defineConfig({
       // Optimize MDX processing
       optimize: true,
       remarkPlugins: [
-        emailObfuscator
+        emailObfuscator,
+        imageSize
       ],
       rehypePlugins: [
       ]
