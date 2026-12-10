@@ -5,7 +5,7 @@ date: 2026-12-08
 newsType: event
 location: INP Toulouse, ENSEEIHT
 description: Save the date - la journée du Club des Doctorants EDT aura lieu le 8 décembre 2026.
-photo: /media/uploads/edt.png
+photo: /media/uploads/phd-club-day.jpeg
 icsPath: /calendar/phd-club-day-2026-12-08.ics
 tags:
   - phd-club
@@ -32,6 +32,8 @@ Cette journée réunira les doctorants du programme Engineering Digital Twins, a
 - 15:00-15:30 : Débrief (doctorants) & conclusion (directeurs scientifiques EDT)
 - 15:30-16:00 : Pause
 - 16:00-18:00 : Moment convivial
+
+![Le groupe à Airbus|800|center](/media/uploads/phd-club-day-airbus.JPG)
 
 ## Rejoindre le club
 

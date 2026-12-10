@@ -5,7 +5,7 @@ date: 2026-12-08
 newsType: event
 location: INP Toulouse, ENSEEIHT
 description: Save the date - the EDT PhD Students Club day will take place on December 8, 2026.
-photo: /media/uploads/edt.png
+photo: /media/uploads/phd-club-day.jpeg
 icsPath: /calendar/phd-club-day-2026-12-08.ics
 tags:
   - phd-club
@@ -32,6 +32,8 @@ This day will bring together the PhD candidates of the Engineering Digital Twins
 - 15:00-15:30: Debrief (PhD students) & Conclusion (EDT scientific directors)
 - 15:30-16:00: Break
 - 16:00-18:00: Social Event
+
+![The group at Airbus|800|center](/media/uploads/phd-club-day-airbus.JPG)
 
 ## Join the club
 
