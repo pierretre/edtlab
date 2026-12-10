@@ -3,7 +3,6 @@ import { unified } from 'unified';
 import remarkParse from 'remark-parse';
 import remarkRehype from 'remark-rehype';
 import rehypeStringify from 'rehype-stringify';
-// @ts-expect-error plain JS plugin
 import imageSize from '../remark/image-size.js';
 
 const render = (md: string) =>
