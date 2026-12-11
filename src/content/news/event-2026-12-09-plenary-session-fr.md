@@ -17,16 +17,22 @@ timeLabel: "9 déc. 2026"
 - 09:00-09:30 : Café d'accueil
 - 09:30-10:00 : Introduction (directeurs scientifiques EDT)
 - 10:00-11:30 : Bilan des projets ciblés (responsables des PC)
-- 11:30-12:00 : Bilan des actions transverses (directeurs scientifiques EDT)
+    - [PC1](https://mybox.inria.fr/f/c958d943351a44828b86/)
+    - [PC2](https://mybox.inria.fr/f/3217e4f151114725bc35/)
+    - [PC3](https://mybox.inria.fr/f/741d446451e74984b6cb/)
+    - [PC4](https://mybox.inria.fr/f/35396cd3d480468c82f5/)
+    - [PC5](https://mybox.inria.fr/f/da965ae5fced4aaf8ce2/)
+- 11:30-12:00 : Bilan des actions transverses (directeurs scientifiques EDT) - [présentation](https://mybox.inria.fr/f/1e66956f93764758b269/)
 - 12:00-13:30 : Déjeuner
 - 13:30-15:00 : Premiers résultats marquants
-    - PC1 CATALYST: _Towards an Hybridization Modeling Language_ (Mahussi Datongnon)
-    - PC2 DTCOMPOSE: _Many Twins, One Ecosystem: Architecting Diversity in Digital Twins of Systems of Systems_ (Meriem Smati)
-    - PC3 TWINOPS: _TwinDevOps: a contribution to the lifecycle management of digital twins_ (Gwendal Beaumont)
-    - PC4 SYNCHRONIC: _Méthodes d'assimilation de données adaptées pour un système chaotique avec un biais de modèle non gaussien_ (Tristan L’Horset)
-    - PC5 GENUINE: _Reconstructing & Navigating the Topology of Digital Twin Rationales_ (Romain Pinquié)
+    - PC1 CATALYST: _Towards an Hybridization Modeling Language_ (Mahussi Datongnon) - [présentation](https://mybox.inria.fr/f/90c90c046f3a44769b89/)
+    - PC2 DTCOMPOSE: _Many Twins, One Ecosystem: Architecting Diversity in Digital Twins of Systems of Systems_ (Meriem Smati) - [présentation](https://mybox.inria.fr/f/cd94a4d9566d4be6b473/)
+    - PC3 TWINOPS: _TwinDevOps: a contribution to the lifecycle management of digital twins_ (Gwendal Beaumont) - [présentation](https://mybox.inria.fr/f/5158b71a3b3c4cc7a9d2/)
+    - PC4 SYNCHRONIC: _Méthodes d'assimilation de données adaptées pour un système chaotique avec un biais de modèle non gaussien_ (Tristan L’Horset) - [présentation](https://mybox.inria.fr/f/6e22bb3f8472484088bd/)
+    - PC5 GENUINE: _Reconstructing & Navigating the Topology of Digital Twin Rationales_ (Romain Pinquié) - [présentation](https://mybox.inria.fr/f/90c90c046f3a44769b89/)
 - 15:00-15:30 : Pause
 - 15:30-17:00 : Session de travail « De la méthodologie à la plateforme » (animée par Antoine Beugnard et Jean-Michel Bruel)
+    - [Annonce de l'ouverture du code de Thing'in](https://mybox.inria.fr/f/1a52050b85a344e99a17/)
 - 17:00-17:45 : Table ronde « Cycle de vie du jumeau numérique : expériences et retours d'expérience » (modérateur: Olivier Scart, 3DS)
     - Pierre-Marie Brunet (CNES)
     - Thierry Coupaye (Orange)
