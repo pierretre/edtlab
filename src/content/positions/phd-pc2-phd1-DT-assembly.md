@@ -41,7 +41,7 @@ supervisors:
     org: Univ. Rennes, DiverSE
     role: co-supervisor
 host: IMT-Atlantique, Lab-STICC (P4S)
-startDate: 2026-09-01
+startDate: 2026-12-01
 researchStatus: ongoing
 ---
 
