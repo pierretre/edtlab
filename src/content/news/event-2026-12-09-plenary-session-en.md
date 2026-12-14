@@ -15,7 +15,7 @@ timeLabel: "December 9, 2026"
 ## Program
 
 - 09:00-09:30: Welcome coffee
-- 09:30-10:00: Introduction (EDT Scientific Directors)
+- 09:30-10:00: Introduction (EDT Scientific Directors) - [slides](https://mybox.inria.fr/f/d82257d923a6489f815f/)
 - 10:00-11:30: Review of the Focused Projects (PC leaders)
     - [PC1](https://mybox.inria.fr/f/c958d943351a44828b86/)
     - [PC2](https://mybox.inria.fr/f/3217e4f151114725bc35/)
@@ -25,11 +25,11 @@ timeLabel: "December 9, 2026"
 - 11:30-12:00: Review of the Cross-cutting actions (EDT Scientific Directors) - [slides](https://mybox.inria.fr/f/1e66956f93764758b269/)
 - 12:00-13:30: Lunch
 - 13:30-15:00: Highlights about Initial Results
-    - PC1 CATALYST: _Towards an Hybridization Modeling Language_ (Mahussi Datongnon) - [slides](https://mybox.inria.fr/f/90c90c046f3a44769b89/)
+    - PC1 CATALYST: _Towards an Hybridization Modeling Language_ (Mahussi Datongnon) - [slides](https://mybox.inria.fr/f/22fd62b511ff42c4a54d/)
     - PC2 DTCOMPOSE: _Many Twins, One Ecosystem: Architecting Diversity in Digital Twins of Systems of Systems_ (Meriem Smati) - [slides](https://mybox.inria.fr/f/cd94a4d9566d4be6b473/)
     - PC3 TWINOPS: _TwinDevOps: a contribution to the lifecycle management of digital twins_ (Gwendal Beaumont) - [slides](https://mybox.inria.fr/f/5158b71a3b3c4cc7a9d2/)
     - PC4 SYNCHRONIC: _Méthodes d'assimilation de données adaptées pour un système chaotique avec un biais de modèle non gaussien_ (Tristan L’Horset) - [slides](https://mybox.inria.fr/f/6e22bb3f8472484088bd/)
-    - PC5 GENUINE: _Reconstructing & Navigating the Topology of Digital Twin Rationales_ (Romain Pinquié) - [slides](https://mybox.inria.fr/f/90c90c046f3a44769b89/)
+    - PC5 GENUINE: _Reconstructing & Navigating the Topology of Digital Twin Rationales_ (Romain Pinquié) - [slides](https://mybox.inria.fr/f/793a8abfc52b434bb79d/?dl=1)
 - 15:00-15:30: Break
 - 15:30-17:00: Working Session _"From The Methodology To The Platform"_ (chairs: Antoine Beugnard and Jean-Michel Bruel)
     - [Thing'in open sourcing announcement](https://mybox.inria.fr/f/1a52050b85a344e99a17/)
