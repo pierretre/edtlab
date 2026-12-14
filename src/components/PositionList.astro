@@ -4,6 +4,7 @@ import { useTranslations } from "@i18n/utils";
 import PositionCard from "./PositionCard.astro";
 import FilterSidebar from "./FilterSidebar.astro";
 import { positionsFilterConfig } from "@utils/filter-configs";
+import { resolvePositionsForLang } from "@utils/positions-i18n";
 
 interface Props {
     lang: "en" | "fr";
@@ -15,7 +16,12 @@ const t = useTranslations(lang);
 // Get every position for the current language. Both open and filled positions
 // are rendered in the grid — the status filter below (default: "available")
 // hides filled ones client-side, and lets visitors switch to see filled ones.
-const allPositions = await getCollection("positions");
+// One entry per position: the localized version when it exists, otherwise
+// the version available in the other language.
+const allPositions = resolvePositionsForLang(
+    await getCollection("positions"),
+    lang,
+);
 
 // Sort positions: EDT first, then external; within each group by date then title
 const isExtern = (position: (typeof allPositions)[number]) =>
@@ -115,6 +121,7 @@ const openPositionsCount = sortedPositions.filter(
     <script>
         import { FilterManagerImpl } from "@utils/filtering";
         import { positionsFilterConfig } from "@utils/filter-configs";
+import { resolvePositionsForLang } from "@utils/positions-i18n";
 
         // Initialize filter manager - handle both cases where DOM might already be ready
         function initFilters() {

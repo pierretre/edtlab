@@ -1,6 +1,7 @@
 import { getCollection, type CollectionEntry } from "astro:content";
 import { getContentLink } from "@i18n/links";
 import { enToFrMapping } from "@i18n/page-mapping";
+import { groupPositions, pickPositionForLang } from "@utils/positions-i18n";
 
 export async function generateAllPagesStaticPaths(): Promise<any[]> {
     const baseEntries = await generateBasePagesStaticPaths();
@@ -77,31 +78,26 @@ async function generateNewsPagesStaticPaths(): Promise<any[]> {
 async function generatePositionsStaticPaths(): Promise<any[]> {
     const allEntries = await getCollection("positions");
 
-    let pages: any[] = [];
-    allEntries.forEach(
-        (entry: CollectionEntry<"positions">) => {
-            const linkEN = getContentLink("en", "positions", entry.id, true);
+    // Group translations of the same position (`foo-en` / `foo-fr`). Each
+    // position is served under both /en and /fr: each locale gets its own
+    // version when it exists, otherwise falls back to the available one.
+    const langs: ("en" | "fr")[] = ["en", "fr"];
+    const pages: any[] = [];
+    for (const group of groupPositions(allEntries)) {
+        for (const lang of langs) {
+            const entry = pickPositionForLang(group, lang);
+            if (!entry) continue;
             pages.push({
                 params: {
-                    lang: "en",
-                    slug: linkEN,
+                    lang,
+                    slug: getContentLink(lang, "positions", entry.id, true),
                 },
                 props: {
                     page: entry
                 },
             });
-
-            const linkFR = getContentLink("fr", "positions", entry.id, true);
-            pages.push({
-                params: {
-                    lang: "fr",
-                    slug: linkFR,
-                },
-                props: {
-                    page: entry
-                },
-            });
-        });
+        }
+    }
     return pages;
 }
 

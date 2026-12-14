@@ -4,6 +4,7 @@ import { getLangFromUrl, useTranslations } from "@i18n/utils";
 import PositionCard from "./PositionCard.astro";
 import { linkHelpers } from "@i18n/links";
 import { formatDate } from "@utils/date";
+import { resolvePositionsForLang } from "@utils/positions-i18n";
 
 export interface Props {
     project?: string;
@@ -19,14 +20,18 @@ let openPositions: any[] = [];
 let ongoingPositions: any[] = [];
 if (project) {
     try {
-        const allPositions = await getCollection("positions");
+        // One entry per position: the localized version when it exists,
+        // otherwise the version available in the other language.
+        const allPositions = resolvePositionsForLang(
+            await getCollection("positions"),
+            lang,
+        );
         const forProject = allPositions.filter((p) => p.data.pc === project);
 
         openPositions = forProject.filter((p) => !p.data.filled).slice(0, 3);
 
         ongoingPositions = forProject
             .filter((p) => p.data.filled && p.data.researcher)
-            .filter((p) => !p.data.lang || p.data.lang === lang)
             .sort(
                 (a, b) =>
                     (b.data.startDate?.getTime() ?? 0) -
