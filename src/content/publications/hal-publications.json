@@ -94,7 +94,7 @@
     },{
       "docid":"5842123",
       "title_s":["On the Genealogy of Digital Twins"],
-      "keyword_s":["Software Engineering","Control Theory","Adaptive Systems","Digital Twins"],
+      "keyword_s":["Digital Twins","Adaptive Systems","Control Theory","Software Engineering"],
       "journalTitle_s":"Computer",
       "authFullName_s":["Jean-Marc Jézéquel"],
       "uri_s":"https://inria.hal.science/hal-05842123v1",
