@@ -17,11 +17,11 @@ timeLabel: "9 déc. 2026"
 - 09:00-09:30 : Café d'accueil
 - 09:30-10:00 : Introduction (directeurs scientifiques EDT) - [présentation](https://mybox.inria.fr/f/d82257d923a6489f815f/)
 - 10:00-11:30 : Bilan des projets ciblés (responsables des PC)
-    - [PC1](https://mybox.inria.fr/f/c958d943351a44828b86/)
-    - [PC2](https://mybox.inria.fr/f/3217e4f151114725bc35/)
-    - [PC3](https://mybox.inria.fr/f/741d446451e74984b6cb/)
-    - [PC4](https://mybox.inria.fr/f/35396cd3d480468c82f5/)
-    - [PC5](https://mybox.inria.fr/f/da965ae5fced4aaf8ce2/)
+    - PC1 CATALYST - [présentation](https://mybox.inria.fr/f/c958d943351a44828b86/)
+    - PC2 DTCOMPOSE - [présentation](https://mybox.inria.fr/f/3217e4f151114725bc35/)
+    - PC3 TWINOPS - [présentation](https://mybox.inria.fr/f/741d446451e74984b6cb/)
+    - PC4 SYNCHRONIC - [présentation](https://mybox.inria.fr/f/35396cd3d480468c82f5/)
+    - PC5 GENUINE - [présentation](https://mybox.inria.fr/f/da965ae5fced4aaf8ce2/)
 - 11:30-12:00 : Bilan des actions transverses (directeurs scientifiques EDT) - [présentation](https://mybox.inria.fr/f/1e66956f93764758b269/)
 - 12:00-13:30 : Déjeuner
 - 13:30-15:00 : Premiers résultats marquants
