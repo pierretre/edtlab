@@ -10,7 +10,7 @@ supervisors:
   - name: David BAUDRY
     org: CESI Rouen, LINEACT
     role: co-supervisor
-startDate: 2026-09-01
+startDate: 2026-11-01
 researchStatus: ongoing
 filled: true
 researcher:
