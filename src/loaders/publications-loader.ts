@@ -158,7 +158,11 @@ export function publicationsLoader(): Loader {
                     context.store.delete(matchingStaticId);
                 }
 
-                const id = `hal-${doc.docid}`;
+                // When HAL supersedes a hand-written publication, keep the
+                // hand-written id so that existing references to it (e.g.
+                // `references: ["edt-roadmap"]` in positions, <Citation slug>)
+                // still resolve — now to the up-to-date HAL data.
+                const id = matchingStaticId ?? `hal-${doc.docid}`;
                 const data = await context.parseData({ id, data: toPublication(doc) });
                 context.store.set({ id, data });
             }
