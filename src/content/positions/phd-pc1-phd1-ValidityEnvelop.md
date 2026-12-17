@@ -20,7 +20,6 @@ publishedDate: 2026-03-15
 description: "PhD position on model interoperability and scenario exploration for environmental digital twins, focusing on validity envelopes for scientific models"
 requirements: ["Master's degree in Computer Science, Environmental Modeling, Applied Mathematics or related field", "Strong programming skills (Python, Java, or similar)", "Interest in scientific modeling and digital twins", "Knowledge of modeling, simulation, or software architectures", "Fluency in English"]
 contacts: ["johann.bourcier@univ-pau.fr"]
-lang: "en"
 ---
 
 ## Position Overview

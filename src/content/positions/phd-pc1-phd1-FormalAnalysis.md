@@ -3,7 +3,6 @@ type: PhD
 pc: PC1
 publishedDate: 2026-03-15
 filled: true
-lang: en
 description: PhD position on formal engineering processes and methods for
   building reliable multi-paradigm digital twins
 requirements:

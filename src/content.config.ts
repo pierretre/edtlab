@@ -68,9 +68,6 @@ const positionsCollection = defineCollection({
         location: z.string(),
         description: z.string(),
         filled: z.boolean().default(false),
-        lang: z.enum(['en', 'fr']).optional(),
-        // Focused project this position belongs to. Drives whether it appears
-        // on that project's page — see docs/editors/how-to/positions-guide.md.
         pc: z.enum(['PC1', 'PC2', 'PC3', 'PC4', 'PC5']).optional(),
         tags: z.array(z.string()).optional().default([]),
         references: z.array(z.string()).optional().default([]),

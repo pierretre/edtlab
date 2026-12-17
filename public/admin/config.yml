@@ -104,7 +104,6 @@ collections:
       - { label: "Summary", name: "description", widget: "text", required: true, hint: "Brief summary of the position (2-3 sentences). The detailed description goes in the Body section below." }
       - { label: "Position Filled", name: "filled", widget: "boolean", default: false, required: true, hint: "Set to true once the position has been taken. If a researcher is filled in below, the page switches to the ongoing-research view." }
       - { label: "Tags", name: "tags", widget: "list", required: false, default: [], hint: "Keywords, or 'General' / 'Extern' (separated by comma)", allow_add: true }
-      - { label: "Language", name: "lang", widget: "select", options: ["en", "fr"], required: false }
       - { label: "References", name: "references", widget: "list", required: false, default: [], hint: "e.g. related publications, use cases", allow_add: true }
       - { label: "Expected Start Date", name: "expectedStartDate", widget: "string", required: false, hint: "e.g., 'Spring 2025', 'September 2024'" }
       - { label: "Published Date", name: "publishedDate", widget: "datetime",   default: "{{now}}", date_format: "YYYY-MM-DD", required: false }

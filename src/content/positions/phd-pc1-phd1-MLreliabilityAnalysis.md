@@ -9,7 +9,6 @@ publishedDate: 2026-03-15
 description: "PhD position on statistical methods to improve interpretability and robustness of machine learning models used to accelerate physics simulations"
 requirements: ["Master's degree in Applied Mathematics, Statistics, Computer Science, or related field", "Strong background in statistics, machine learning, or scientific computing", "Programming skills (Python, R, or similar)", "Interest in physics-based simulations and uncertainty quantification", "Fluency in English"]
 contacts: ["fabrice.gamboa@math.univ-toulouse.fr", "mathieu.vallee@cea.fr", "clement.gauchy@cea.fr"]
-lang: "en"
 references:
   - "cholaquidis-2023-weighted"
   - "da-2021-basics"

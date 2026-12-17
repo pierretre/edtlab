@@ -5,7 +5,6 @@ pc: PC1
 location: France
 description: PhD position on compositional hybrid modeling and digital twin frameworks
 filled: false
-lang: en
 expectedStartDate: October 2026
 publishedDate: 2026-03-15
 requirements:

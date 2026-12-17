@@ -12,7 +12,7 @@ interface Props {
 const { lang } = Astro.props;
 const t = useTranslations(lang);
 
-// Get every position for the current language. Both open and filled positions
+// Get every position (positions are not translated). Both open and filled positions
 // are rendered in the grid — the status filter below (default: "available")
 // hides filled ones client-side, and lets visitors switch to see filled ones.
 const allPositions = await getCollection("positions");

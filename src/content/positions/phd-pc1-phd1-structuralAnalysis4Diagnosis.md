@@ -9,7 +9,6 @@ publishedDate: 2026-03-15
 description: "PhD position on structural analysis methods for data based diagnostic of physics-based digital twin models"
 requirements: ["Master's degree in Computer Science, Applied Mathematics, Control Systems, or related field", "Strong background in mathematical modeling and dynamical systems", "Algorithmic skills", "Interest in modeling languages such as Modelica and scientific computing", "Fluency in English"]
 contacts: ["benoit.caillaud@inria.fr"]
-lang: "en"
 references:
   - "p-2014-principles"
   - "a-2014-porthamiltonian"

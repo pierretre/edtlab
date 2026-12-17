@@ -6,7 +6,6 @@ location: Toulouse, France
 description: The goal is to define a generic methodology that covers the whole
   digital twin lifecycle.
 filled: true
-lang: en
 expectedStartDate: Spring 2026
 publishedDate: 2026-03-18
 requirements:

@@ -11,6 +11,8 @@ export async function generateAllPagesStaticPaths(): Promise<any[]> {
     return [...baseEntries, ...newsEntries, ...positionEntries, ...useCaseEntries];
 }
 
+const LANGS: ("en" | "fr")[] = ["en", "fr"];
+
 /**
  * Generate base pages from the pages collection
  * @returns Array of static path entries
@@ -80,27 +82,18 @@ async function generatePositionsStaticPaths(): Promise<any[]> {
     let pages: any[] = [];
     allEntries.forEach(
         (entry: CollectionEntry<"positions">) => {
-            const linkEN = getContentLink("en", "positions", entry.id, true);
-            pages.push({
-                params: {
-                    lang: "en",
-                    slug: linkEN,
-                },
-                props: {
-                    page: entry
-                },
-            });
-
-            const linkFR = getContentLink("fr", "positions", entry.id, true);
-            pages.push({
-                params: {
-                    lang: "fr",
-                    slug: linkFR,
-                },
-                props: {
-                    page: entry
-                },
-            });
+            for (const lang of LANGS) {
+                const link = getContentLink(lang, "positions", entry.id, true);
+                pages.push({
+                    params: {
+                        lang: lang,
+                        slug: link,
+                    },
+                    props: {
+                        page: entry
+                    },
+                });
+            }
         });
     return pages;
 }
@@ -124,10 +117,9 @@ async function generateUseCasesStaticPaths(): Promise<any[]> {
         byId.set(ucId, group);
     }
 
-    const langs: ("en" | "fr")[] = ["en", "fr"];
     const pages: any[] = [];
     for (const group of byId.values()) {
-        for (const lang of langs) {
+        for (const lang of LANGS) {
             // Prefer published entry in target language, then any published
             // entry as fallback. Draft-only groups produce no path for that lang.
             const published = group.filter((e) => e.data.status !== "draft");

@@ -205,8 +205,10 @@ export const linkHelpers = {
      */
     redirect: async (entry: CollectionEntry<ContentType | "pages">) => {
         const item = await getEntry(entry.collection, entry.id);
-        if (item?.data.lang) {
-            return getContentLink(item.data.lang, entry.collection as ContentType, item.id);
+        // Only pages/news/use-cases carry a `lang` (positions are not translated)
+        const itemLang = (item?.data as { lang?: Lang } | undefined)?.lang;
+        if (item && itemLang) {
+            return getContentLink(itemLang, entry.collection as ContentType, item.id);
         }
     }
 };

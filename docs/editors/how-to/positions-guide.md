@@ -26,14 +26,10 @@ Use this pattern: `{type}-{project}-{identifier}.md`
 **Examples:**
 
 ```
-postdoc-pc1-hybridization-en.md
-postdoc-pc1-hybridization-fr.md
-phd-pc2-architecture-en.md
-phd-pc2-architecture-fr.md
-engineer-pc3-platform-en.md
-engineer-pc3-platform-fr.md
-intern-general-summer2025-en.md
-intern-general-summer2025-fr.md
+postdoc-pc1-hybridization.md
+phd-pc2-architecture.md
+engineer-pc3-platform.md
+intern-general-summer2025.md
 ```
 
 **Guidelines:**
@@ -41,6 +37,7 @@ intern-general-summer2025-fr.md
 - Use lowercase with hyphens
 - Include project code (pc1, pc2, etc.) or "general"
 - Add descriptive identifier for multiple positions of same type
+- Do not add a language suffix (`-en` / `-fr`): positions are a single file, not translated
 
 ## Step-by-Step Creation Process
 
@@ -265,7 +262,7 @@ Optionally, keep the record up to date over time:
 
 ### Before Publishing
 
-- [ ] Both language versions created with identical structure
+- [ ] File name has no language suffix and there is no `lang` field
 - [ ] All required frontmatter fields completed
 - [ ] `pc` set correctly if this position belongs to a focused project
 - [ ] Contact emails are valid and monitored

@@ -31,7 +31,6 @@ export interface Position {
     location: string;
     description: string;
     filled: boolean;
-    lang?: Lang;
     pc?: Pc;
     tags?: string[];
     references?: string[];

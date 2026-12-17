@@ -12,7 +12,6 @@ references:
   - sokol-2020-one
   - rasheed-2020-digital
   - fuller-2020-digital
-lang: en
 description: PhD position on explainable and distributed reasoning mechanisms to
   bridge the reality gap in hybrid digital twins
 requirements:

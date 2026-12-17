@@ -26,7 +26,6 @@ if (project) {
 
         ongoingPositions = forProject
             .filter((p) => p.data.filled && p.data.researcher)
-            .filter((p) => !p.data.lang || p.data.lang === lang)
             .sort(
                 (a, b) =>
                     (b.data.startDate?.getTime() ?? 0) -
