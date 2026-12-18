@@ -1,6 +1,6 @@
 {
   "response":{
-    "numFound":18,
+    "numFound":19,
     "start":0,
     "numFoundExact":true,
     "docs":[{
@@ -163,6 +163,16 @@
       "keyword_s":["Environmental impact of Industry","Eco-design","Circular economy","Sustainable industry","Digital Twin"],
       "authFullName_s":["Emmanuelle Abisset-Chavanne","Christian Chaplais","Damien Lamy","Mariza Maliqi","Yvan Picaud","Ariane Piel","Thomas Rousselot","Olivier Scart","Pascale Vicat-Blanc"],
       "uri_s":"https://hal.science/hal-05883366v1",
+      "docType_s":"REPORT",
+      "docSubType_s":"EXPERTREPORT",
+      "producedDate_tdate":"2025-01-01T00:00:00Z",
+      "producedDateY_i":2025
+    },{
+      "docid":"5880849",
+      "title_s":["Jumeau Numérique : Un levier de réduction des impacts environnementaux de l’industrie ?"],
+      "keyword_s":["Jumeau numérique","Economie circulaire","Impact environnemental de l'industrie"],
+      "authFullName_s":["Pascale Vicat-Blanc","Piel Ariane","Scart Olivier","Lamy Damien","Maliqi Mariza","Picaud Yvan","Abisset-Chavanne Emmanuelle","Chaplais Christian","Rousselot Thomas"],
+      "uri_s":"https://hal.science/hal-05880849v1",
       "docType_s":"REPORT",
       "docSubType_s":"EXPERTREPORT",
       "producedDate_tdate":"2025-01-01T00:00:00Z",
